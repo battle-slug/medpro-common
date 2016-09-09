@@ -223,6 +223,13 @@ body {
 .form {
 	width: 100%; //It's necessary to stretch the element
 	padding: 10px 0;
+	@extend .brd-top;
+	&__title {
+		@include display-flex;
+		@include justify-content(center);
+		text-transform: uppercase;
+		@include font-color($font-20, $font-bold, $green);
+	}
 	&__item {
 		@include display-flex;
 		line-height: $common-form-input-height;
@@ -387,6 +394,14 @@ body {
 		.tip__text {
 			display: block;
 		}
+	}
+}
+
+// Warning text in the forms
+.warning-text {
+	@include font-color($font-light, $font-14, $dark-grey-text);
+	i {
+		color: $red;
 	}
 }
 // 100% width for some fields
