@@ -3869,21 +3869,21 @@ td.rdtMonth:hover, td.rdtYear:hover {
   color: #6D6E71;
 }
 
-/* line 3, ../sass/pages/_user_404.scss */
+/* line 3, ../sass/pages/_user_errors-404-500.scss */
 .error {
   padding-top: 250px;
   padding-bottom: 200px;
   background: #FFF;
   text-align: center;
 }
-/* line 9, ../sass/pages/_user_404.scss */
+/* line 9, ../sass/pages/_user_errors-404-500.scss */
 .error__title {
   font-weight: 500;
   font-size: 40px;
   color: #2BB673;
   text-transform: uppercase;
 }
-/* line 13, ../sass/pages/_user_404.scss */
+/* line 13, ../sass/pages/_user_errors-404-500.scss */
 .error__text {
   font-weight: 300;
   font-size: 16px;
