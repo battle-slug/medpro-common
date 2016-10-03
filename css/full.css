@@ -657,7 +657,7 @@ html {
 /* line 7, ../sass/utils/_common.scss */
 body {
   position: relative;
-  background-color: white;
+  background-color: #FFF;
   background-image: url("../images/main_bg.png");
 }
 
