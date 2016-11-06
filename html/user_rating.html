@@ -218,6 +218,8 @@
 		var sendButton = document.querySelector('#btn');
 		var formItems =  document.querySelectorAll('input, textarea');
 		var alertPopup = document.querySelectorAll('.alert');
+		var closeWindowButton = document.querySelector('.alert .btn--center');
+		var closeWindowCross = document.querySelector('.alert__close');
 
 		var showSpinner = function() {
 			spinner.classList.remove('invisible');
@@ -250,6 +252,12 @@
 				textNode.innerHTML = text;
 		    var alertElement = document.querySelector('#' + name + '-alert');
 		    alertElement.classList.remove('invisible');
+
+				if(name === 'success') {
+					closeWindowButton.style.display = 'none'; //We don't add class .invisible, cause it can't overwrite another styles
+					closeWindowCross.style.display = 'none';
+				};
+
 				closeAlert(name);
 		};
 
