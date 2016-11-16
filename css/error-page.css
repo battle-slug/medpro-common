@@ -10,7 +10,7 @@
     Display
  */
 /* line 13, ../sass/utils/_sass-flexbox.scss */
-#header, #header .wrapper, .main-header .select-search, .warning-text, .no-image, #search #search-container, #search #search-container .buttons, #footer-container, #footer-container > div {
+#header, #header .wrapper, .container--user .page-header, .main-header .select-search, .no-image, .warning-text, #search #search-container, #search #search-container .buttons, .page-footer, .page-footer > div, #footer-container, #footer-container > div {
   display: -webkit-box;
   display: -moz-box;
   display: -webkit-flexbox;
@@ -23,7 +23,7 @@
     Flex direction
  */
 /* line 35, ../sass/utils/_sass-flexbox.scss */
-#search #search-container .buttons, #footer-container > div {
+#search #search-container .buttons, .page-footer > div, #footer-container > div {
   -webkit-box-orient: horizontal;
   -moz-box-orient: horizontal;
   -webkit-flex-direction: row;
@@ -33,7 +33,7 @@
 }
 
 /* line 53, ../sass/utils/_sass-flexbox.scss */
-#search #search-container, #footer-container {
+#search #search-container, .page-footer, #footer-container {
   -webkit-box-orient: vertical;
   -moz-box-orient: vertical;
   -webkit-flex-direction: column;
@@ -67,7 +67,7 @@
     Justify content
  */
 /* line 184, ../sass/utils/_sass-flexbox.scss */
-#search #search-container .buttons, #footer-container {
+#search #search-container .buttons, .page-footer, #footer-container {
   -webkit-box-pack: start;
   -moz-box-pack: start;
   -webkit-flex-pack: start;
@@ -78,7 +78,7 @@
 }
 
 /* line 202, ../sass/utils/_sass-flexbox.scss */
-.no-image, #search #search-container, #footer-container > div {
+.no-image, #search #search-container, .page-footer > div, #footer-container > div {
   -webkit-box-pack: center;
   -moz-box-pack: center;
   -webkit-flex-pack: center;
@@ -103,7 +103,7 @@
     Align items
  */
 /* line 258, ../sass/utils/_sass-flexbox.scss */
-#header, .no-image, #footer-container > div {
+#header, .container--user .page-header, .no-image, .page-footer > div, #footer-container > div {
   -webkit-box-align: center;
   -ms-flex-align: center;
   -webkit-align-items: center;
@@ -148,10 +148,16 @@ html {
   box-sizing: border-box;
 }
 
+/* line 20, ../sass/utils/_reset.scss */
+* {
+  margin: 0;
+  padding: 0;
+}
+
 /**
  * Remove default margin.
  */
-/* line 24, ../sass/utils/_reset.scss */
+/* line 29, ../sass/utils/_reset.scss */
 body {
   margin: 0;
   padding: 0;
@@ -165,7 +171,7 @@ body {
  * and Firefox.
  * Correct `block` display not defined for `main` in IE 11.
  */
-/* line 39, ../sass/utils/_reset.scss */
+/* line 44, ../sass/utils/_reset.scss */
 article,
 aside,
 details,
@@ -186,7 +192,7 @@ summary {
  * 1. Correct `inline-block` display not defined in IE 8/9.
  * 2. Normalize vertical alignment of `progress` in Chrome, Firefox, and Opera.
  */
-/* line 60, ../sass/utils/_reset.scss */
+/* line 65, ../sass/utils/_reset.scss */
 audio,
 canvas,
 progress,
@@ -201,7 +207,7 @@ video {
  * Prevent modern browsers from displaying `audio` without controls.
  * Remove excess height in iOS 5 devices.
  */
-/* line 73, ../sass/utils/_reset.scss */
+/* line 78, ../sass/utils/_reset.scss */
 audio:not([controls]) {
   display: none;
   height: 0;
@@ -211,7 +217,7 @@ audio:not([controls]) {
  * Address `[hidden]` styling not present in IE 8/9/10.
  * Hide the `template` element in IE 8/9/11, Safari, and Firefox < 22.
  */
-/* line 83, ../sass/utils/_reset.scss */
+/* line 88, ../sass/utils/_reset.scss */
 [hidden],
 template {
   display: none;
@@ -222,7 +228,7 @@ template {
 /**
  * Remove the gray background color from active links in IE 10.
  */
-/* line 95, ../sass/utils/_reset.scss */
+/* line 100, ../sass/utils/_reset.scss */
 a {
   text-decoration: underline;
   cursor: pointer;
@@ -232,7 +238,7 @@ a {
 /**
  * Improve readability when focused and also mouse hovered in all browsers.
  */
-/* line 105, ../sass/utils/_reset.scss */
+/* line 110, ../sass/utils/_reset.scss */
 a:active,
 a:hover {
   outline: 0;
@@ -243,7 +249,7 @@ a:hover {
 /**
  * Address styling not present in IE 8/9/10/11, Safari, and Chrome.
  */
-/* line 117, ../sass/utils/_reset.scss */
+/* line 122, ../sass/utils/_reset.scss */
 abbr[title] {
   border-bottom: 1px dotted;
 }
@@ -251,7 +257,7 @@ abbr[title] {
 /**
  * Address style set to `bolder` in Firefox 4+, Safari, and Chrome.
  */
-/* line 125, ../sass/utils/_reset.scss */
+/* line 130, ../sass/utils/_reset.scss */
 b,
 strong {
   font-weight: bold;
@@ -260,7 +266,7 @@ strong {
 /**
  * Address styling not present in Safari and Chrome.
  */
-/* line 134, ../sass/utils/_reset.scss */
+/* line 139, ../sass/utils/_reset.scss */
 dfn {
   font-style: italic;
 }
@@ -269,20 +275,20 @@ dfn {
  * Address variable `h1` font-size and margin within `section` and `article`
  * contexts in Firefox 4+, Safari, and Chrome.
  */
-/* line 143, ../sass/utils/_reset.scss */
+/* line 148, ../sass/utils/_reset.scss */
 h1 {
   /*font-size: 2em;
   margin: 0.67em 0;*/
 }
 
-/* line 148, ../sass/utils/_reset.scss */
+/* line 153, ../sass/utils/_reset.scss */
 h1, h2, h3, h4, p, ul {
   padding: 0;
   margin: 0;
   font-weight: normal;
 }
 
-/* line 154, ../sass/utils/_reset.scss */
+/* line 159, ../sass/utils/_reset.scss */
 ul {
   list-style: none;
 }
@@ -290,7 +296,7 @@ ul {
 /**
  * Address styling not present in IE 8/9.
  */
-/* line 162, ../sass/utils/_reset.scss */
+/* line 167, ../sass/utils/_reset.scss */
 mark {
   background: #ff0;
   color: #000;
@@ -299,7 +305,7 @@ mark {
 /**
  * Address inconsistent and variable font size in all browsers.
  */
-/* line 171, ../sass/utils/_reset.scss */
+/* line 176, ../sass/utils/_reset.scss */
 small {
   font-size: 80%;
 }
@@ -307,7 +313,7 @@ small {
 /**
  * Prevent `sub` and `sup` affecting `line-height` in all browsers.
  */
-/* line 179, ../sass/utils/_reset.scss */
+/* line 184, ../sass/utils/_reset.scss */
 sub,
 sup {
   font-size: 75%;
@@ -316,7 +322,7 @@ sup {
   vertical-align: baseline;
 }
 
-/* line 191, ../sass/utils/_reset.scss */
+/* line 196, ../sass/utils/_reset.scss */
 sub {
   bottom: -0.25em;
 }
@@ -326,7 +332,7 @@ sub {
 /**
  * Remove border when inside `a` element in IE 8/9/10.
  */
-/* line 202, ../sass/utils/_reset.scss */
+/* line 207, ../sass/utils/_reset.scss */
 img {
   max-width: 100%;
   height: auto;
@@ -337,7 +343,7 @@ img {
 /**
  * Correct overflow not hidden in IE 9/10/11.
  */
-/* line 213, ../sass/utils/_reset.scss */
+/* line 218, ../sass/utils/_reset.scss */
 svg:not(:root) {
   overflow: hidden;
 }
@@ -350,7 +356,7 @@ svg:not(:root) {
 /**
  * Address differences between Firefox and other browsers.
  */
-/* line 228, ../sass/utils/_reset.scss */
+/* line 233, ../sass/utils/_reset.scss */
 hr {
   box-sizing: content-box;
   height: 0;
@@ -359,7 +365,7 @@ hr {
 /**
  * Contain overflow in all browsers.
  */
-/* line 237, ../sass/utils/_reset.scss */
+/* line 242, ../sass/utils/_reset.scss */
 pre {
   overflow: auto;
 }
@@ -367,7 +373,7 @@ pre {
 /**
  * Address odd `em`-unit font size rendering in all browsers.
  */
-/* line 245, ../sass/utils/_reset.scss */
+/* line 250, ../sass/utils/_reset.scss */
 code,
 kbd,
 pre,
@@ -388,7 +394,7 @@ samp {
  * 2. Correct font properties not being inherited.
  * 3. Address margins set differently in Firefox 4+, Safari, and Chrome.
  */
-/* line 268, ../sass/utils/_reset.scss */
+/* line 273, ../sass/utils/_reset.scss */
 button,
 input,
 optgroup,
@@ -407,7 +413,7 @@ textarea {
 /**
  * Address `overflow` set to `hidden` in IE 8/9/10/11.
  */
-/* line 284, ../sass/utils/_reset.scss */
+/* line 289, ../sass/utils/_reset.scss */
 button {
   overflow: visible;
 }
@@ -418,7 +424,7 @@ button {
  * Correct `button` style inheritance in Firefox, IE 8/9/10/11, and Opera.
  * Correct `select` style inheritance in Firefox.
  */
-/* line 295, ../sass/utils/_reset.scss */
+/* line 300, ../sass/utils/_reset.scss */
 button,
 select {
   text-transform: none;
@@ -431,7 +437,7 @@ select {
  * 3. Improve usability and consistency of cursor style between image-type
  *    `input` and others.
  */
-/* line 308, ../sass/utils/_reset.scss */
+/* line 313, ../sass/utils/_reset.scss */
 button,
 html input[type="button"],
 input[type="reset"],
@@ -445,7 +451,7 @@ input[type="submit"] {
 /**
  * Re-set default cursor for disabled elements.
  */
-/* line 320, ../sass/utils/_reset.scss */
+/* line 325, ../sass/utils/_reset.scss */
 button[disabled],
 html input[disabled] {
   cursor: default;
@@ -454,7 +460,7 @@ html input[disabled] {
 /**
  * Remove inner padding and border in Firefox 4+.
  */
-/* line 329, ../sass/utils/_reset.scss */
+/* line 334, ../sass/utils/_reset.scss */
 button::-moz-focus-inner,
 input::-moz-focus-inner {
   border: 0;
@@ -466,7 +472,7 @@ input::-moz-focus-inner {
  * Address Firefox 4+ setting `line-height` on `input` using `!important` in
  * the UA stylesheet.
  */
-/* line 341, ../sass/utils/_reset.scss */
+/* line 346, ../sass/utils/_reset.scss */
 input {
   line-height: normal;
 }
@@ -478,7 +484,7 @@ input {
  * 1. Address box sizing set to `content-box` in IE 8/9/10.
  * 2. Remove excess padding in IE 8/9/10.
  */
-/* line 354, ../sass/utils/_reset.scss */
+/* line 359, ../sass/utils/_reset.scss */
 input[type="checkbox"],
 input[type="radio"] {
   box-sizing: border-box;
@@ -492,7 +498,7 @@ input[type="radio"] {
  * `font-size` values of the `input`, it causes the cursor style of the
  * decrement button to change from `default` to `text`.
  */
-/* line 366, ../sass/utils/_reset.scss */
+/* line 371, ../sass/utils/_reset.scss */
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
   height: auto;
@@ -503,7 +509,7 @@ input[type="number"]::-webkit-outer-spin-button {
  * 2. Address `box-sizing` set to `border-box` in Safari and Chrome
  *    (include `-moz` to future-proof).
  */
-/* line 377, ../sass/utils/_reset.scss */
+/* line 382, ../sass/utils/_reset.scss */
 input[type="search"] {
   -webkit-appearance: textfield;
   /* 1 */
@@ -516,7 +522,7 @@ input[type="search"] {
  * Safari (but not Chrome) clips the cancel button when the search input has
  * padding (and `textfield` appearance).
  */
-/* line 388, ../sass/utils/_reset.scss */
+/* line 393, ../sass/utils/_reset.scss */
 input[type="search"]::-webkit-search-cancel-button,
 input[type="search"]::-webkit-search-decoration {
   -webkit-appearance: none;
@@ -525,7 +531,7 @@ input[type="search"]::-webkit-search-decoration {
 /**
  * Define consistent border, margin, and padding.
  */
-/* line 397, ../sass/utils/_reset.scss */
+/* line 402, ../sass/utils/_reset.scss */
 fieldset {
   margin: 0;
   padding: 0;
@@ -536,7 +542,7 @@ fieldset {
  * 1. Correct `color` not being inherited in IE 8/9/10/11.
  * 2. Remove padding so people aren't caught out if they zero out fieldsets.
  */
-/* line 409, ../sass/utils/_reset.scss */
+/* line 414, ../sass/utils/_reset.scss */
 legend {
   border: 0;
   /* 1 */
@@ -547,7 +553,7 @@ legend {
 /**
  * Remove default vertical scrollbar in IE 8/9/10/11.
  */
-/* line 418, ../sass/utils/_reset.scss */
+/* line 423, ../sass/utils/_reset.scss */
 textarea {
   overflow: auto;
 }
@@ -556,7 +562,7 @@ textarea {
  * Don't inherit the `font-weight` (applied by a rule above).
  * NOTE: the default cannot safely be changed in Chrome and Safari on OS X.
  */
-/* line 427, ../sass/utils/_reset.scss */
+/* line 432, ../sass/utils/_reset.scss */
 optgroup {
   font-weight: bold;
 }
@@ -566,13 +572,13 @@ optgroup {
 /**
  * Remove most spacing between table cells.
  */
-/* line 438, ../sass/utils/_reset.scss */
+/* line 443, ../sass/utils/_reset.scss */
 table {
   border-collapse: collapse;
   border-spacing: 0;
 }
 
-/* line 443, ../sass/utils/_reset.scss */
+/* line 448, ../sass/utils/_reset.scss */
 td,
 th {
   padding: 0;
@@ -681,93 +687,94 @@ body {
 .container--user {
   margin: 0 auto;
 }
-/* line 74, ../sass/utils/_common.scss */
-.container--user #header {
+/* line 72, ../sass/utils/_common.scss */
+.container--user .page-header {
+  min-height: 100px;
   background: #D1ECEE;
   padding: 20px 25px;
 }
-/* line 77, ../sass/utils/_common.scss */
-.container--user #header .logo-admin {
+/* line 78, ../sass/utils/_common.scss */
+.container--user .page-header .logo-admin {
   margin-left: 0;
   margin-right: auto;
   margin-bottom: 0;
 }
-/* line 83, ../sass/utils/_common.scss */
+/* line 84, ../sass/utils/_common.scss */
 .container--user .main, .container--user .form {
   background: #FFF;
 }
-/* line 86, ../sass/utils/_common.scss */
+/* line 87, ../sass/utils/_common.scss */
 .container--user .main {
   box-shadow: none;
 }
 
-/* line 91, ../sass/utils/_common.scss */
+/* line 92, ../sass/utils/_common.scss */
 .main {
   padding: 20px 25px;
   background: #D1ECEE;
 }
-/* line 95, ../sass/utils/_common.scss */
+/* line 96, ../sass/utils/_common.scss */
 .main-header {
   margin-bottom: 10px;
 }
-/* line 98, ../sass/utils/_common.scss */
+/* line 99, ../sass/utils/_common.scss */
 .main-header .select-search {
   background: #FFF;
   box-shadow: 0 0 0 1px #2BB673;
   padding: 15px 10px;
 }
-/* line 104, ../sass/utils/_common.scss */
+/* line 105, ../sass/utils/_common.scss */
 .main-header .select-search .Select {
   min-width: 10%;
   line-height: 1.5;
   margin-right: 5px;
 }
-/* line 108, ../sass/utils/_common.scss */
+/* line 109, ../sass/utils/_common.scss */
 .main-header .select-search .Select:first-child, .main-header .select-search .Select:nth-child(2) {
   -webkit-flex-basis: 50%;
   -moz-flex-basis: 50%;
   -ms-flex-preferred-size: 50%;
   flex-basis: 50%;
 }
-/* line 113, ../sass/utils/_common.scss */
+/* line 114, ../sass/utils/_common.scss */
 .main-header .select-search .Select:last-child {
   margin-right: 0;
 }
-/* line 115, ../sass/utils/_common.scss */
+/* line 116, ../sass/utils/_common.scss */
 .main-header .select-search .Select:last-child .Select-menu-outer {
   width: 200%;
   right: 0;
 }
-/* line 122, ../sass/utils/_common.scss */
+/* line 123, ../sass/utils/_common.scss */
 .main-header .select-search .Select-control {
   box-shadow: 0 1px 0 0 #D1ECEE;
 }
-/* line 124, ../sass/utils/_common.scss */
+/* line 125, ../sass/utils/_common.scss */
 .main-header .select-search .Select-control:hover {
   box-shadow: 0 1px 0 0 #2BB673;
 }
-/* line 128, ../sass/utils/_common.scss */
+/* line 129, ../sass/utils/_common.scss */
 .main-header .select-search .Select-placeholder, .main-header .select-search .Select-value {
   max-width: 90%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* line 132, ../sass/utils/_common.scss */
+/* line 133, ../sass/utils/_common.scss */
 .main-header .select-search .Select-arrow-zone {
   padding-top: 2px;
 }
-/* line 136, ../sass/utils/_common.scss */
+/* line 137, ../sass/utils/_common.scss */
 .main-header .select-search .Select-clear-zone:before {
   top: 0;
 }
-/* line 140, ../sass/utils/_common.scss */
+/* line 141, ../sass/utils/_common.scss */
 .main-header .select-search .Select-menu-outer {
   width: 150%;
 }
 
 /* line 149, ../sass/utils/_common.scss */
-.brd, .main, .map, .tip__text, .no-image, input[type="password"],
+.brd, .main, .tip__text, .no-image, .captcha, input[type="password"],
 input[type="text"],
 textarea {
   box-shadow: inset 0 0 0 1px #2BB673;
@@ -957,7 +964,7 @@ input[type="radio"] {
 }
 
 /* line 274, ../sass/utils/_common.scss */
-.logo, .logo-admin {
+.logo, .logo-admin, .logo-user {
   display: block;
   width: 95px;
   height: 21px;
@@ -976,10 +983,15 @@ input[type="radio"] {
 
 /* line 288, ../sass/utils/_common.scss */
 .logo-admin {
-  background: url("../images/logo2.svg") no-repeat center center;
+  background: url("../images/logo-admin.svg") no-repeat center center;
 }
 
-/* line 294, ../sass/utils/_common.scss */
+/* line 291, ../sass/utils/_common.scss */
+.logo-user {
+  background: url("../images/logo-user.svg") no-repeat center center;
+}
+
+/* line 297, ../sass/utils/_common.scss */
 .invalid-input input[type="text"], .invalid-input input[type="password"], .invalid-input .Select {
   color: #EE1D24;
   box-shadow: inset 0 0 0 1px #EE1D24;
@@ -992,49 +1004,42 @@ input[type="radio"] {
 .invalid-input input[type="text"]:active, .invalid-input input[type="password"]:active, .invalid-input .Select:active {
   color: #acdde0;
 }
-/* line 298, ../sass/utils/_common.scss */
+/* line 301, ../sass/utils/_common.scss */
 .invalid-input input[type="text"]:hover, .invalid-input input[type="password"]:hover, .invalid-input .Select:hover {
   box-shadow: inset 0 0 0 2px #EE1D24;
 }
-/* line 301, ../sass/utils/_common.scss */
+/* line 304, ../sass/utils/_common.scss */
 .invalid-input input[type="text"]:focus, .invalid-input input[type="password"]:focus, .invalid-input .Select:focus {
   color: #EE1D24;
   box-shadow: inset 0 0 0 2px #EE1D24;
 }
-/* line 307, ../sass/utils/_common.scss */
+/* line 310, ../sass/utils/_common.scss */
 .invalid-input .Select input {
   box-shadow: inset 0 1px 0 0 #EE1D24, inset 0 -1px 0 0 #EE1D24;
 }
-/* line 312, ../sass/utils/_common.scss */
+/* line 315, ../sass/utils/_common.scss */
 .invalid-input .Select:hover .Select-input > input {
   box-shadow: inset 0 2px 0 0 #EE1D24, inset 0 -2px 0 0 #EE1D24;
 }
-/* line 318, ../sass/utils/_common.scss */
+/* line 321, ../sass/utils/_common.scss */
 .invalid-input.calendar {
   box-shadow: inset 0 0 0 1px #EE1D24;
 }
 
-/* line 325, ../sass/utils/_common.scss */
-.map > * {
-  width: 100%;
-  height: 265px;
-  border: 0;
-}
-
-/* line 334, ../sass/utils/_common.scss */
+/* line 328, ../sass/utils/_common.scss */
 .upload-image i {
   margin-right: 2px;
 }
-/* line 337, ../sass/utils/_common.scss */
+/* line 331, ../sass/utils/_common.scss */
 .upload-image input[type="file"] {
   display: none;
 }
-/* line 343, ../sass/utils/_common.scss */
+/* line 337, ../sass/utils/_common.scss */
 .upload-image label {
   text-decoration: underline;
   margin-right: 65px;
 }
-/* line 347, ../sass/utils/_common.scss */
+/* line 341, ../sass/utils/_common.scss */
 .upload-image__file-name {
   font-weight: 300;
   font-size: 14px;
@@ -1043,11 +1048,11 @@ input[type="radio"] {
   cursor: default;
 }
 
-/* line 354, ../sass/utils/_common.scss */
+/* line 348, ../sass/utils/_common.scss */
 .tip {
   position: relative;
 }
-/* line 356, ../sass/utils/_common.scss */
+/* line 350, ../sass/utils/_common.scss */
 .tip i {
   position: relative;
   z-index: 110;
@@ -1055,11 +1060,11 @@ input[type="radio"] {
   cursor: pointer;
   margin-left: 5px;
 }
-/* line 362, ../sass/utils/_common.scss */
+/* line 356, ../sass/utils/_common.scss */
 .tip i:hover {
   color: #2BB673;
 }
-/* line 366, ../sass/utils/_common.scss */
+/* line 360, ../sass/utils/_common.scss */
 .tip__text {
   display: none;
   position: absolute;
@@ -1072,38 +1077,65 @@ input[type="radio"] {
   border-radius: 5px;
   line-height: 1.5;
   font-weight: 300;
-  font-size: 14px;
+  font-size: 13px;
   color: #6D6E71;
 }
-/* line 381, ../sass/utils/_common.scss */
+/* line 375, ../sass/utils/_common.scss */
 .tip:focus {
   outline: none;
 }
-/* line 383, ../sass/utils/_common.scss */
+/* line 377, ../sass/utils/_common.scss */
 .tip:focus i {
   color: #2BB673;
 }
-/* line 386, ../sass/utils/_common.scss */
+/* line 380, ../sass/utils/_common.scss */
 .tip:focus .tip__text {
   display: block;
 }
 
-/* line 393, ../sass/utils/_common.scss */
+/* line 392, ../sass/utils/_common.scss */
+.no-image > * {
+  font-weight: 500;
+  font-size: 30px;
+  color: #2BB673;
+}
+
+/* line 397, ../sass/utils/_common.scss */
+.captcha {
+  width: 185px;
+  height: 75px;
+  margin: 0 auto;
+  line-height: 75px;
+  text-align: center;
+}
+
+/* line 407, ../sass/utils/_common.scss */
 .warning-text {
-  border: 1px solid #EE1D24;
-  padding: 5px;
+  padding: 10px;
   font-weight: 300;
   font-size: 14px;
   color: #6D6E71;
   line-height: 1.5;
+  border: 1px solid #EE1D24;
 }
-/* line 400, ../sass/utils/_common.scss */
+/* line 414, ../sass/utils/_common.scss */
 .warning-text i {
   color: #EE1D24;
   margin-right: 5px;
 }
 
-/* line 407, ../sass/utils/_common.scss */
+/* line 421, ../sass/utils/_common.scss */
+.full-width input,
+.full-width textarea {
+  -webkit-flex-grow: 1;
+  -webkit-box-flex: 1;
+  -moz-flex-grow: 1;
+  -ms-flex-positive: 1;
+  flex-grow: 1;
+  width: 100%;
+}
+
+/* line 430, ../sass/utils/_common.scss */
 .header-form {
   font-weight: 500;
   font-size: 20px;
@@ -1111,19 +1143,12 @@ input[type="radio"] {
   text-transform: uppercase;
   margin-bottom: 10px;
 }
-/* line 411, ../sass/utils/_common.scss */
+/* line 434, ../sass/utils/_common.scss */
 .header-form--lower {
   text-transform: lowercase;
 }
 
-/* line 421, ../sass/utils/_common.scss */
-.no-image > * {
-  font-weight: 500;
-  font-size: 30px;
-  color: #2BB673;
-}
-
-/* line 426, ../sass/utils/_common.scss */
+/* line 439, ../sass/utils/_common.scss */
 .terms {
   position: absolute;
   bottom: 0;
@@ -1141,20 +1166,20 @@ input[type="radio"] {
   color: #acdde0;
 }
 
-/* line 435, ../sass/utils/_common.scss */
+/* line 448, ../sass/utils/_common.scss */
 .icon-paid {
   color: #FFCC66;
 }
-/* line 438, ../sass/utils/_common.scss */
+/* line 451, ../sass/utils/_common.scss */
 .icon-in-search, .icon-edit {
   color: #2BB673;
 }
-/* line 441, ../sass/utils/_common.scss */
+/* line 454, ../sass/utils/_common.scss */
 .icon-not-in-search {
   color: #EE1D24;
 }
 
-/* line 448, ../sass/utils/_common.scss */
+/* line 461, ../sass/utils/_common.scss */
 .status--paid:before {
   font-family: "FontAwesome";
   content: "";
@@ -1162,7 +1187,7 @@ input[type="radio"] {
   position: absolute;
   color: #FFCC66;
 }
-/* line 454, ../sass/utils/_common.scss */
+/* line 467, ../sass/utils/_common.scss */
 .status--in-search:before {
   font-family: "FontAwesome";
   content: "";
@@ -1170,7 +1195,7 @@ input[type="radio"] {
   position: absolute;
   color: #2BB673;
 }
-/* line 460, ../sass/utils/_common.scss */
+/* line 473, ../sass/utils/_common.scss */
 .status--not-in-search:before {
   font-family: "FontAwesome";
   content: "";
@@ -1178,40 +1203,40 @@ input[type="radio"] {
   position: absolute;
   color: #EE1D24;
 }
-/* line 466, ../sass/utils/_common.scss */
+/* line 479, ../sass/utils/_common.scss */
 .status--paid:before, .status--in-search:before, .status--not-in-search:before {
   position: static;
 }
-/* line 471, ../sass/utils/_common.scss */
+/* line 484, ../sass/utils/_common.scss */
 .status-clinic > * {
   width: 16px;
   height: 16px;
   margin: 0 auto;
 }
-/* line 477, ../sass/utils/_common.scss */
+/* line 490, ../sass/utils/_common.scss */
 .status-clinic--inactive > * {
   background: url("../images/icon-status-inactive.svg");
 }
-/* line 482, ../sass/utils/_common.scss */
+/* line 495, ../sass/utils/_common.scss */
 .status-clinic--completed > * {
   background: url("../images/icon-status-completed.svg");
 }
-/* line 487, ../sass/utils/_common.scss */
+/* line 500, ../sass/utils/_common.scss */
 .status-clinic--registered > * {
   background: url("../images/icon-status-registered.svg");
 }
-/* line 492, ../sass/utils/_common.scss */
+/* line 505, ../sass/utils/_common.scss */
 .status-clinic--visited > * {
   background: url("../images/icon-status-visited.svg");
 }
 
-/* line 500, ../sass/utils/_common.scss */
+/* line 513, ../sass/utils/_common.scss */
 #search {
   width: 100%;
   height: 230px;
   background-image: url("../images/main_bg.png");
 }
-/* line 504, ../sass/utils/_common.scss */
+/* line 517, ../sass/utils/_common.scss */
 #search #search-container {
   width: 850px;
   height: 100%;
@@ -1220,7 +1245,7 @@ input[type="radio"] {
   position: relative;
   padding-top: 1px;
 }
-/* line 514, ../sass/utils/_common.scss */
+/* line 527, ../sass/utils/_common.scss */
 #search #search-container .promocoes {
   width: 120px;
   height: 25px;
@@ -1236,7 +1261,7 @@ input[type="radio"] {
   top: 0;
   right: 0;
 }
-/* line 533, ../sass/utils/_common.scss */
+/* line 546, ../sass/utils/_common.scss */
 #search #search-container .buttons a {
   display: block;
   height: 30px;
@@ -1246,64 +1271,64 @@ input[type="radio"] {
   text-align: center;
   cursor: default;
 }
-/* line 542, ../sass/utils/_common.scss */
+/* line 555, ../sass/utils/_common.scss */
 #search #search-container .buttons a.first {
   width: 94px;
   background: url("../images/search-button-first.svg");
   color: #2BB673;
 }
-/* line 546, ../sass/utils/_common.scss */
+/* line 559, ../sass/utils/_common.scss */
 #search #search-container .buttons a.first.current {
   background: url("../images/search-button-first-current.svg");
   color: white;
   cursor: pointer;
 }
-/* line 552, ../sass/utils/_common.scss */
+/* line 565, ../sass/utils/_common.scss */
 #search #search-container .buttons a.other {
   width: 111px;
   background: url("../images/search-button-other.svg");
   color: #2BB673;
   margin-left: -21px;
 }
-/* line 557, ../sass/utils/_common.scss */
+/* line 570, ../sass/utils/_common.scss */
 #search #search-container .buttons a.other.current {
   background: url("../images/search-button-other-current.svg");
   color: white;
   cursor: pointer;
 }
-/* line 563, ../sass/utils/_common.scss */
+/* line 576, ../sass/utils/_common.scss */
 #search #search-container .buttons span {
   font: 700 17px "Korolev", Tahoma, Arial, sans-serif;
   color: #006737;
   line-height: 30px;
   margin: 0 20px;
 }
-/* line 569, ../sass/utils/_common.scss */
+/* line 582, ../sass/utils/_common.scss */
 #search #search-container .buttons img {
   margin-right: 3px;
   margin-top: 12px;
   width: 7px;
   height: 8px;
 }
-/* line 576, ../sass/utils/_common.scss */
+/* line 589, ../sass/utils/_common.scss */
 #search #search-container #search-bar {
   height: 50px;
   border: 1px solid #2BB673;
   background-color: white;
 }
-/* line 580, ../sass/utils/_common.scss */
+/* line 593, ../sass/utils/_common.scss */
 #search #search-container #search-bar .specs {
   width: 345px;
   margin-top: 18px;
   margin-left: 10px;
 }
-/* line 585, ../sass/utils/_common.scss */
+/* line 598, ../sass/utils/_common.scss */
 #search #search-container #search-bar .location {
   width: 345px;
   margin-top: 18px;
   margin-left: 10px;
 }
-/* line 590, ../sass/utils/_common.scss */
+/* line 603, ../sass/utils/_common.scss */
 #search #search-container #search-bar .pesquisar {
   font-weight: 500;
   font-size: 14px;
@@ -1318,18 +1343,18 @@ input[type="radio"] {
   margin-top: 11px;
 }
 
-/* line 610, ../sass/utils/_common.scss */
+/* line 623, ../sass/utils/_common.scss */
 button {
   cursor: pointer;
 }
 
-/* line 614, ../sass/utils/_common.scss */
+/* line 627, ../sass/utils/_common.scss */
 input,
 textarea {
   display: block;
 }
 
-/* line 618, ../sass/utils/_common.scss */
+/* line 631, ../sass/utils/_common.scss */
 input[type="password"],
 input[type="text"],
 textarea {
@@ -1337,23 +1362,23 @@ textarea {
   border: 0;
   transition: box-shadow 0.5s ease;
   font-weight: 300;
-  font-size: 14px;
+  font-size: 13px;
   color: #6D6E71;
 }
-/* line 626, ../sass/utils/_common.scss */
+/* line 639, ../sass/utils/_common.scss */
 input[type="password"]:hover,
 input[type="text"]:hover,
 textarea:hover {
   box-shadow: inset 0 0 0 2px #2BB673;
 }
-/* line 629, ../sass/utils/_common.scss */
+/* line 642, ../sass/utils/_common.scss */
 input[type="password"]:focus,
 input[type="text"]:focus,
 textarea:focus {
   box-shadow: inset 0 0 0 2px #2BB673;
 }
 
-/* line 633, ../sass/utils/_common.scss */
+/* line 646, ../sass/utils/_common.scss */
 input[type="password"],
 input[type="text"] {
   height: 33px;
@@ -1361,7 +1386,7 @@ input[type="text"] {
   text-align: center;
 }
 
-/* line 639, ../sass/utils/_common.scss */
+/* line 652, ../sass/utils/_common.scss */
 textarea {
   resize: vertical;
   margin: 0;
@@ -1369,7 +1394,7 @@ textarea {
   line-height: 1.5;
 }
 
-/* line 645, ../sass/utils/_common.scss */
+/* line 658, ../sass/utils/_common.scss */
 img.photo_circular {
   width: 130px;
   height: 130px;
@@ -1377,13 +1402,66 @@ img.photo_circular {
   border: 1px solid #006737;
 }
 
-/* line 651, ../sass/utils/_common.scss */
+/* line 664, ../sass/utils/_common.scss */
 img.photo_small {
   width: 70px;
   height: 70px;
 }
 
-/* line 3, ../sass/components/_footer.scss */
+/* line 4, ../sass/components/_footer.scss */
+.page-footer {
+  width: 100%;
+  padding-top: 20px;
+  padding-bottom: 30px;
+  color: white;
+  background: #D1ECEE;
+}
+/* line 13, ../sass/components/_footer.scss */
+.page-footer .logo {
+  display: block;
+  width: 95px;
+  height: 21px;
+  margin: 20px auto;
+}
+/* line 19, ../sass/components/_footer.scss */
+.page-footer > div {
+  height: 30px;
+  line-height: 30px;
+}
+/* line 27, ../sass/components/_footer.scss */
+.page-footer > div.links {
+  font-weight: 300;
+  font-size: 12px;
+  color: #2BB673;
+  margin-bottom: 20px;
+  text-align: center;
+}
+/* line 31, ../sass/components/_footer.scss */
+.page-footer > div.links a {
+  font-weight: 300;
+  font-size: 12px;
+  color: #2BB673;
+  text-decoration: none;
+  margin: 0 10px;
+}
+/* line 37, ../sass/components/_footer.scss */
+.page-footer > div.socials {
+  margin-bottom: 10px;
+  text-align: center;
+}
+/* line 40, ../sass/components/_footer.scss */
+.page-footer > div.socials a {
+  margin: 0 10px;
+}
+/* line 44, ../sass/components/_footer.scss */
+.page-footer > div.copyright {
+  font-weight: 300;
+  font-size: 12px;
+  color: #FFF;
+  text-align: center;
+}
+
+/* line 53, ../sass/components/_footer.scss */
 #footer-container {
   width: 100%;
   padding-top: 20px;
@@ -1391,19 +1469,19 @@ img.photo_small {
   color: white;
   background: #D1ECEE;
 }
-/* line 12, ../sass/components/_footer.scss */
+/* line 62, ../sass/components/_footer.scss */
 #footer-container .logo {
   display: block;
   width: 95px;
   height: 21px;
   margin: 20px auto;
 }
-/* line 18, ../sass/components/_footer.scss */
+/* line 68, ../sass/components/_footer.scss */
 #footer-container > div {
   height: 30px;
   line-height: 30px;
 }
-/* line 26, ../sass/components/_footer.scss */
+/* line 76, ../sass/components/_footer.scss */
 #footer-container > div.links {
   font-weight: 300;
   font-size: 12px;
@@ -1411,7 +1489,7 @@ img.photo_small {
   margin-bottom: 20px;
   text-align: center;
 }
-/* line 30, ../sass/components/_footer.scss */
+/* line 80, ../sass/components/_footer.scss */
 #footer-container > div.links a {
   font-weight: 300;
   font-size: 12px;
@@ -1419,16 +1497,16 @@ img.photo_small {
   text-decoration: none;
   margin: 0 10px;
 }
-/* line 36, ../sass/components/_footer.scss */
+/* line 86, ../sass/components/_footer.scss */
 #footer-container > div.socials {
   margin-bottom: 10px;
   text-align: center;
 }
-/* line 39, ../sass/components/_footer.scss */
+/* line 89, ../sass/components/_footer.scss */
 #footer-container > div.socials a {
   margin: 0 10px;
 }
-/* line 43, ../sass/components/_footer.scss */
+/* line 93, ../sass/components/_footer.scss */
 #footer-container > div.copyright {
   font-weight: 300;
   font-size: 12px;

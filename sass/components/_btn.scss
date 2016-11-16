@@ -3,7 +3,6 @@
 	display: block;
 	max-width: 30%;
 	line-height: 44px;
-	padding: 0 30px;
 	background: $green;
 	transform: skewX(30deg);
 	@include font($font-bold, $font-19);
@@ -12,6 +11,7 @@
 	@include smooth-hover(background);
 	& > * {
 		display: block;
+		padding: 0 30px;
 		transform: skewX(-30deg);
 		@include overflow(100%);
 		text-overflow: clip;

@@ -24,8 +24,9 @@
 	&__title {
 		@include display-flex;
 		@include justify-content(center);
+		margin-bottom: 20px;
 		text-transform: uppercase;
-		@include font-color($font-bold, $font-20, $green);
+		@include font-color($font-medium, $font-20, $green);
 		line-height: 2;
 	}
 	&__header {
@@ -157,7 +158,7 @@
 			}
 		}
 		&--full-width {
-			input,
+			input, input[type="text"],
 			textarea {
 				@include flex-grow(1);
 				// To be 100% sure
@@ -190,8 +191,27 @@
       }
     }
   }
+	&__login-help-block {
+		@include display-flex;
+		@include justify-content(space-between);
+		margin-top: 20px;
+		font-style: italic;
+		& > * {
+			@include font-color($font-light, $font-14, $darkgreen);
+		}
+	}
 	&__btn {
 		margin: 0 auto;
+	}
+	&--user-login {
+		width: 50%; //Experiment
+		margin: 0 auto;
+		box-shadow: none; //Reset style
+		.form {
+			&__item {
+				display: block;
+			}
+		}
 	}
 	// For the doctors-page
 	&--doctors-page {
