@@ -5,6 +5,13 @@
   "main": "index.js",
   "dependencies": {},
   "devDependencies": {
+    "grunt": "^1.0.1",
+    "grunt-contrib-cssmin": "^1.0.2",
+    "grunt-contrib-sass": "^1.0.0",
+    "grunt-contrib-watch": "^1.0.0",
+    "grunt-csscomb": "^3.1.1",
+    "grunt-postcss": "^0.8.0",
+    "load-grunt-tasks": "^3.5.2",
     "webpack": "^1.13.3",
     "webpack-dev-server": "^1.16.2"
   },

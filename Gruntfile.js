@@ -1,5 +1,64 @@
 'use strict';
 
 module.exports = function(grunt) {
-  
+  require('load-grunt-tasks')(grunt);
+
+  grunt.initConfig({
+    sass: {
+      style: {
+        options: {
+          sourcemap: 'none'
+        },
+        files: {
+          'css/full.css': 'sass/full.scss',
+          'css/user_rating.css': 'sass/user_rating.scss',
+          'css/user_login.css': 'sass/user_login.scss',
+          'css/error-page.css': 'sass/error-page.scss'
+        }
+      }
+    },
+
+    postcss: {
+      options: {
+        processors: [
+          require('autoprefixer')({browsers: 'last 2 versions'})
+        ]
+      },
+      style: {
+        src: 'css/*.css'
+      }
+    },
+
+    cssmin: {
+      options: {
+        keepSpecialComments: 0,
+        report: 'gzip'
+      },
+      style: {
+        expand: true,
+        cwd: 'css/',
+        src: ['*.css', '!*.min.css'],
+        dest: 'css/',
+        ext: '.min.css'
+      }
+    },
+
+    csscomb: {
+      style: {
+        expand: true,
+        src: ['sass/**/*.scss', 'css/*.css']
+      }
+    },
+
+    watch: {
+      style: {
+        files: ['sass/**/*.scss'],
+        tasks: ['csscomb', 'sass', 'postcss', 'cssmin']
+      }
+    }
+  });
+
+  grunt.registerTask('build', [
+    'csscomb', 'sass', 'postcss', 'cssmin'
+  ]);
 };
