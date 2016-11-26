@@ -11,8 +11,10 @@ module.exports = function(grunt) {
         },
         files: {
           'css/full.css': 'sass/full.scss',
-          'css/user_rating.css': 'sass/user_rating.scss',
+          'css/user_index.css': 'sass/user_index.scss',
           'css/user_login.css': 'sass/user_login.scss',
+          'css/user_registration-clinic.css': 'sass/user_registration-clinic.scss',
+          'css/user_rating.css': 'sass/user_rating.scss',
           'css/error-page.css': 'sass/error-page.scss'
         }
       }
