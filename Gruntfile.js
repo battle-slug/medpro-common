@@ -17,6 +17,7 @@ module.exports = function(grunt) {
           'css/user_make-appointment.css': 'sass/user_make-appointment.scss',
           'css/user_clinics.css': 'sass/user_clinics.scss',
           'css/user_doctors.css': 'sass/user_doctors.scss',
+          'css/user_doctor-page.css': 'sass/user_doctor-page.scss',
           'css/user_discounts.css': 'sass/user_discounts.scss',
           'css/user_rating.css': 'sass/user_rating.scss',
           'css/error-page.css': 'sass/error-page.scss'
