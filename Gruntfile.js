@@ -48,7 +48,7 @@ module.exports = function(grunt) {
         expand: true,
         cwd: 'css/',
         src: ['*.css', '!*.min.css'],
-        dest: 'css/',
+        dest: 'css/min/',
         ext: '.min.css'
       }
     },
